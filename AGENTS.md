@@ -1,32 +1,74 @@
-# DevOps desde la práctica
+# Instrucciones para producir el curso
 
-## Identidad del curso y libertad de realización
+## Interpretar el encargo
 
-El [temario](README.md) es la fuente del **título y la descripción oficiales de cada clase**, incluida la bienvenida. Ambos textos forman parte de la propuesta del curso y se conservan íntegros al generar materiales. La descripción expresa lo que el estudiante aprenderá. El guion puede desarrollarlo con palabras propias.
+Consulta la [descripción del curso](README.md).
 
-El agente tiene libertad para elegir el servicio, el caso, la narrativa, la forma de enseñar y practicar, el lenguaje visual y el ritmo. Los títulos vecinos y el laboratorio sitúan la clase en el recorrido y ayudan a distinguir qué le corresponde enseñar.
+Elige el servicio, el caso, la narrativa, la estrategia didáctica, la práctica, los recursos de apoyo, la duración y el tratamiento visual. Revisa las clases vecinas y el laboratorio para delimitar el contenido. Si retomas un caso o hay una dependencia técnica, conserva los hechos y recursos necesarios para darle continuidad.
 
-Daniela es el hilo conductor entre aplicaciones independientes. Lo que da sentido al trabajo técnico es su efecto en quien usa el servicio. El vínculo con Daniela puede ser implícito. Ni una situación anterior ni la forma de resolver otra clase condicionan la siguiente. La continuidad importa cuando se retoma deliberadamente un caso o existe una dependencia técnica.
+## Localizar la clase
 
-Leonel Castaneda habla de tú en español de América Latina, con la cercanía y la precisión de un colega. La [dirección editorial](produccion/direccion.md) recoge los criterios de calidad que dan identidad al curso.
+Busca la clase en el [temario](TEMARIO.md) por título, fragmento de la descripción o posición en la sección. Tanto `2.3` como `02-03` indican la tercera clase de la segunda sección. Para un número global, cuenta desde 1 sin incluir los laboratorios. La bienvenida corresponde a `0` o `00-01`. Si quedan varias coincidencias, aclara con el usuario cuál corresponde.
 
-## Cuando Leonel diga «genera los materiales de la clase …»
+Trabaja en `lessons/SS-LL-titulo/`, donde `SS` y `LL` identifican la sección y la clase. Para el laboratorio usa `SS-lab-titulo/`. Conserva la carpeta existente si ya hay una para esa clave.
 
-El encargo es una lección completa, lista para estudiar y grabar. Usa `python3 scripts/curso.py "título o número"` para obtener el título y la descripción, o consulta el temario directamente. Si hay varias coincidencias, aclara únicamente cuál es la clase. Resuelve las decisiones creativas con autonomía.
+## Preparar los materiales
 
-En `lessons/SS-LL-titulo-breve/` se reúnen `leccion.md`, `guion.md`, `presentacion.html`, `actividad.md`, `solucion.md`, `ficha-de-trabajo.pdf`, `miniatura.png` y `publicacion.md`. Los recursos ejecutables van en `practica/` cuando correspondan y las fuentes de producción en `produccion/` dentro de la lección. Respeta el alcance de los encargos parciales.
+Dentro de cada clase o laboratorio, crea dos carpetas, `alumno/` y `maestro/`. Cada clase se entrega por separado. Udemy se encarga de la navegación del curso.
 
-La [guía de producción](produccion/entrega.md) describe la entrega y sus comprobaciones. Revisa los materiales renderizados, prueba la práctica y usa `python3 scripts/curso.py "título o número" --verificar`. Entrega enlaces a la lección y a la presentación e indica qué comprobaste y qué limitaciones quedan.
+Toma del temario el título y la descripción oficiales. Usa la descripción para delimitar el aprendizaje y decide cómo desarrollarlo. Conserva el título exacto como encabezado principal de `leccion.md` y `publicacion.md`.
 
-## Límites de calidad
+Sustenta los hechos técnicos en fuentes primarias. Distingue los datos ficticios y los supuestos de las mediciones reales. Nunca inventes resultados de comandos o pruebas.
 
-- **Aprendizaje y rigor.** El estudiante puede aplicar lo aprendido y comprobar su resultado. Los hechos técnicos se sustentan en fuentes primarias. Distingue datos ficticios, supuestos y mediciones reales. Conserva la coherencia entre materiales y nunca inventes resultados.
-- **Recursos visuales.** Prioriza diagramas y representaciones técnicas originales en todos los materiales. No uses imágenes de stock ni imites su estética con IA. Genera imágenes con IA solo cuando sean imprescindibles para comprender algo que una representación técnica no comunique con suficiente claridad.
-- **Presentación.** Un HTML autocontenido que funciona sin red. La portada muestra el título oficial, sin encabezado, con una composición original que invita a ver la clase incluso en miniatura. Las escenas interiores llevan ese título a la izquierda del encabezado y «DevOps desde la práctica» a la derecha. Usa la paleta base del curso. Los diagramas de arquitectura y comunicación entre servicios incorporan efectos que aclaran las relaciones representadas.
-- **Uso y accesibilidad.** Navegación por flechas y gestos táctiles, sin botones ni instrucciones de navegación. Sin números de clase o diapositiva ni rótulos como «Test case» o «Caso simulado». La explicación sigue siendo legible al detenerla y con movimiento reducido.
+### `alumno/` · Recursos para compartir en Udemy
 
-## Mantenimiento del curso
+Prepara `leccion.md` como lectura autónoma para estudiar o repasar sin reproducir el video. Puede ser el único archivo de esta carpeta. Incluye otros recursos solo cuando ayuden a practicar o comprobar lo aprendido.
 
-No modifiques `AGENTS.md` ni `README.md` salvo que el usuario lo pida explícitamente. Generar una clase no implica modificar el temario.
+- Usa `actividad.md` si el ejercicio necesita instrucciones propias. Si basta una consigna breve, intégrala en la lectura.
+- Comparte `solucion.md` por separado cuando comparar el razonamiento después del intento aporte valor. Si el alumno puede comprobar su resultado con criterios o pruebas, inclúyelos en la actividad.
+- Usa `practica/` cuando el alumno necesite código, datos u otros archivos. Incluye lo necesario para empezar, comprobar el resultado y reiniciar el ejercicio en un entorno aislado, sin secretos ni operaciones reales.
 
-Antes y después de cambiar `AGENTS.md` o cualquier criterio general, revisa conjuntamente las instrucciones, el temario, las guías de producción y las comprobaciones de `scripts/`. Integra el cambio donde corresponde y resuelve las contradicciones y duplicaciones en su origen. Si hace falta modificar un archivo protegido y falta autorización, explica el conflicto y pide permiso para ese cambio.
+### `maestro/` · Grabación y publicación
+
+Guarda aquí el material de trabajo del instructor. Si la grabación utiliza un recurso del alumno, enlázalo desde el guion para mantener una sola copia.
+
+- `presentacion.html` es la presentación autocontenida para grabar sin conexión.
+- `guion.md` reúne la narración, las indicaciones de grabación, los tiempos estimados y las respuestas que solo necesita el instructor.
+- `publicacion.md` contiene el texto para copiar en Udemy, los capítulos y la lista de recursos que se adjuntan a la clase. Adapta la descripción al estudiante y conserva el alcance del temario.
+- `miniatura.png` es la composición de portada en formato 16:9 de al menos 1280 × 720.
+- En `produccion/` conserva las fuentes editables, los recursos exclusivos de la demostración, los comandos de reproducción, la procedencia de los recursos visuales y las referencias técnicas con fecha y alcance.
+
+## Diseñar los recursos visuales
+
+En todos los materiales, prioriza diagramas y representaciones técnicas propias. No uses imágenes de stock ni imites su estética con IA. Genera imágenes con IA solo cuando sean imprescindibles para comprender algo que una representación técnica no comunique con suficiente claridad.
+
+Representa la arquitectura y la comunicación entre servicios con efectos que aclaren las relaciones y la causalidad. Conserva el contexto de medición en las gráficas. Distingue las animaciones ilustrativas de los resultados medidos. Asegura que la información se entienda en pausa, con movimiento reducido y sin depender del color.
+
+Compón para video 16:9 a partir de la [paleta visual](README.md#paleta-visual). Puedes ampliar la paleta según el contexto. Interpreta el título en la portada y en la miniatura con una composición original que invite a reproducir la clase.
+
+Identifica cada escena con la clase CSS `.slide` y un `id` único. Abre con una portada que muestre el título oficial en un `h1` sin encabezado. En las escenas interiores, coloca en el `header` ese título a la izquierda y el nombre del curso a la derecha.
+
+Habilita flechas y gestos táctiles, sin botones ni instrucciones de navegación. Omite los números de clase y diapositiva y los rótulos como «Test case» o «Caso simulado» en los materiales para el público.
+
+## Verificar y entregar
+
+Comprueba que los títulos coincidan con el temario y que la lectura, el guion y la publicación cubran el aprendizaje descrito. Verifica que `alumno/` contenga solo lo que se va a compartir en Udemy y que sus instrucciones y enlaces funcionen sin acceso a `maestro/` ni al repositorio.
+
+Desde la raíz, asigna a `ruta` la carpeta de la clase que contiene ambas carpetas. Guarda las capturas y las dependencias de revisión fuera del repositorio.
+
+```sh
+salida=$(mktemp -d)
+node scripts/revisar.cjs "$ruta" "$salida"
+```
+
+Usa el [revisor visual](scripts/revisar.cjs) para recorrer la presentación en ambos sentidos sin conexión y con movimiento reducido. Requiere Node, Playwright y Chromium. Admite `NODE_PATH` y `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` para instalaciones externas. También puedes hacer estas comprobaciones con un navegador equivalente.
+
+Inspecciona las escenas a 1920 × 1080, 1280 × 720, 390 × 844 y 768 × 1024. Revisa el movimiento normal y los gestos. Comprueba la portada y la miniatura a 320 × 180. Contrasta la presentación con el guion. Si hay una práctica, resuélvela con los recursos que recibirá el estudiante.
+
+Entrega enlaces a ambas carpetas, a la lectura y a la presentación. Indica qué comprobaste y qué limitaciones quedan. Publica en Udemy solo por encargo explícito.
+
+## Mantener la documentación
+
+Mantén la definición del curso en `README.md`, el programa de clases, laboratorios y proyecto integrador en `TEMARIO.md` y las instrucciones de trabajo en `AGENTS.md`. Modifica estos archivos solo por petición explícita del usuario. Enlaza cada definición desde donde se usa para evitar duplicarla.
+
+Antes y después de modificar `AGENTS.md` o cualquier criterio general, revisa los tres documentos completos y el revisor visual. Integra el cambio en su sección y resuelve las contradicciones y duplicaciones en su origen. Si necesitas editar un archivo protegido y falta autorización, explica el conflicto y pide permiso para ese cambio.

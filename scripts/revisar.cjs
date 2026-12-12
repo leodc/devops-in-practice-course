@@ -120,8 +120,8 @@ async function review(browser, url, title, width, height) {
 }
 
 async function main() {
-  const file = fs.realpathSync(path.join(lesson, 'presentacion.html'));
-  const entry = fs.readFileSync(path.join(lesson, 'leccion.md'), 'utf8');
+  const file = fs.realpathSync(path.join(lesson, 'maestro', 'presentacion.html'));
+  const entry = fs.readFileSync(path.join(lesson, 'alumno', 'leccion.md'), 'utf8');
   const title = entry.match(/^#[ \t]+(.+)$/m)?.[1].trim();
   if (!title) throw new Error('Falta el título principal en leccion.md');
   const { chromium } = require('playwright');
