@@ -1,23 +1,32 @@
-# About the course
+# DevOps desde la práctica
 
-The official course name is **DevOps in Practice**. Always use this exact name in every language.
+## Identidad del curso y libertad de realización
 
-The name of the instructor is Leonel Castaneda.
+El [temario](README.md) es la fuente del **título y la descripción oficiales de cada clase**, incluida la bienvenida. Ambos textos forman parte de la propuesta del curso y se conservan íntegros al generar materiales. La descripción expresa lo que el estudiante aprenderá. El guion puede desarrollarlo con palabras propias.
 
-Don't modify AGENTS.md, README.md or course-syllabus.md if there is no explicit instruction from the user to do it.
+El agente tiene libertad para elegir el servicio, el caso, la narrativa, la forma de enseñar y practicar, el lenguaje visual y el ritmo. Los títulos vecinos y el laboratorio sitúan la clase en el recorrido y ayudan a distinguir qué le corresponde enseñar.
 
-# Repository layout
+Daniela es el hilo conductor entre aplicaciones independientes. Lo que da sentido al trabajo técnico es su efecto en quien usa el servicio. El vínculo con Daniela puede ser implícito. Ni una situación anterior ni la forma de resolver otra clase condicionan la siguiente. La continuidad importa cuando se retoma deliberadamente un caso o existe una dependencia técnica.
 
-Create course lessons in the `lessons/` directory at the repository root.
+Leonel Castaneda habla de tú en español de América Latina, con la cercanía y la precisión de un colega. La [dirección editorial](produccion/direccion.md) recoge los criterios de calidad que dan identidad al curso.
 
-# Presentations
+## Cuando Leonel diga «genera los materiales de la clase …»
 
-Start every course lesson presentation with a slide that greets the group.
+El encargo es una lección completa, lista para estudiar y grabar. Usa `python3 scripts/curso.py "título o número"` para obtener el título y la descripción, o consulta el temario directamente. Si hay varias coincidencias, aclara únicamente cuál es la clase. Resuelve las decisiones creativas con autonomía.
 
-Always create presentations as self-contained HTML experiences. Aim for exceptional visual design that surprises, inspires, and goes beyond conventional slide layouts. Break away from predictable grids, repetitive cards, boxed content, and generic templates. Think like a world-class creative director: use  visual storytelling and purposeful animations when they enhance the message. Every slide should feel deliberately crafted, not mechanically generated. Above all, embrace simplicity — reduce visual noise, communicate one clear idea at a time, and never sacrifice clarity for decoration. Be ambitious in creativity, minimalist in execution, and uncompromising in quality. The goal is not just to present information, but to make it memorable.
+En `lessons/SS-LL-titulo-breve/` se reúnen `leccion.md`, `guion.md`, `presentacion.html`, `actividad.md`, `solucion.md`, `ficha-de-trabajo.pdf`, `miniatura.png` y `publicacion.md`. Los recursos ejecutables van en `practica/` cuando correspondan y las fuentes de producción en `produccion/` dentro de la lección. Respeta el alcance de los encargos parciales.
 
-Do not add buttons for "Next" or "Previous" controls, make it responsive to arrow keys.
+La [guía de producción](produccion/entrega.md) describe la entrega y sus comprobaciones. Revisa los materiales renderizados, prueba la práctica y usa `python3 scripts/curso.py "título o número" --verificar`. Entrega enlaces a la lección y a la presentación e indica qué comprobaste y qué limitaciones quedan.
 
-Do not add slide numbers.
+## Límites de calidad
 
-Colors: use graphite (#101317) as the background and warm white (#f1efe7) for primary text. Use sky blue (#7dd3fc) to highlight the concept being taught, turquoise (#5eead4) to mark a successful check, and yellow (#facc15) to draw attention to an unexpected result or a decision for the group. Give each slide at most one dominant accent and apply it to the specific word, value, or diagram element that deserves attention. Use a single neutral surface (#20252b) for code blocks and rely on spacing, alignment, and type size to keep the hierarchy clear when projected.
+- **Aprendizaje y rigor.** El estudiante puede aplicar lo aprendido y comprobar su resultado. Los hechos técnicos se sustentan en fuentes primarias. Distingue datos ficticios, supuestos y mediciones reales. Conserva la coherencia entre materiales y nunca inventes resultados.
+- **Recursos visuales.** Prioriza diagramas y representaciones técnicas originales en todos los materiales. No uses imágenes de stock ni imites su estética con IA. Genera imágenes con IA solo cuando sean imprescindibles para comprender algo que una representación técnica no comunique con suficiente claridad.
+- **Presentación.** Un HTML autocontenido que funciona sin red. La portada muestra el título oficial, sin encabezado, con una composición original que invita a ver la clase incluso en miniatura. Las escenas interiores llevan ese título a la izquierda del encabezado y «DevOps desde la práctica» a la derecha. Usa la paleta base del curso. Los diagramas de arquitectura y comunicación entre servicios incorporan efectos que aclaran las relaciones representadas.
+- **Uso y accesibilidad.** Navegación por flechas y gestos táctiles, sin botones ni instrucciones de navegación. Sin números de clase o diapositiva ni rótulos como «Test case» o «Caso simulado». La explicación sigue siendo legible al detenerla y con movimiento reducido.
+
+## Mantenimiento del curso
+
+No modifiques `AGENTS.md` ni `README.md` salvo que el usuario lo pida explícitamente. Generar una clase no implica modificar el temario.
+
+Antes y después de cambiar `AGENTS.md` o cualquier criterio general, revisa conjuntamente las instrucciones, el temario, las guías de producción y las comprobaciones de `scripts/`. Integra el cambio donde corresponde y resuelve las contradicciones y duplicaciones en su origen. Si hace falta modificar un archivo protegido y falta autorización, explica el conflicto y pide permiso para ese cambio.
