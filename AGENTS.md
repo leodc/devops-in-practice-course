@@ -8,7 +8,7 @@ Elige el servicio, el caso, la narrativa, la estrategia didáctica, la práctica
 
 ## Localizar la clase
 
-Busca la clase en el [temario](TEMARIO.md) por título, fragmento de la descripción o posición en la sección. Tanto `2.3` como `02-03` indican la tercera clase de la segunda sección. Para un número global, cuenta desde 1 sin incluir los laboratorios. La bienvenida corresponde a `0` o `00-01`. Si quedan varias coincidencias, aclara con el usuario cuál corresponde.
+Busca la clase en el [temario](TEMARIO.md) por título, fragmento del objetivo de aprendizaje o posición en la sección. Tanto `2.3` como `02-03` indican la tercera clase de la segunda sección. Para un número global, cuenta desde 1 sin incluir los laboratorios. La bienvenida corresponde a `0` o `00-01`. Si quedan varias coincidencias, aclara con el usuario cuál corresponde.
 
 Trabaja en `lessons/SS-LL-titulo/`, donde `SS` y `LL` identifican la sección y la clase. Para el laboratorio usa `SS-lab-titulo/`. Conserva la carpeta existente si ya hay una para esa clave.
 
@@ -16,7 +16,7 @@ Trabaja en `lessons/SS-LL-titulo/`, donde `SS` y `LL` identifican la sección y 
 
 Dentro de cada clase o laboratorio, crea dos carpetas, `alumno/` y `maestro/`. Cada clase se entrega por separado. Udemy se encarga de la navegación del curso.
 
-Toma del temario el título y la descripción oficiales. Usa la descripción para delimitar el aprendizaje y decide cómo desarrollarlo. Conserva el título exacto como encabezado principal de `leccion.md` y `publicacion.md`.
+Toma del temario el título y el objetivo de aprendizaje de la clase. Conserva el título exacto como encabezado principal de `leccion.md` y `publicacion.md`. El objetivo define qué podrá hacer el estudiante al terminar. Decide cómo enseñarlo y qué evidencia permitirá comprobar que lo logró.
 
 Sustenta los hechos técnicos en fuentes primarias. Distingue los datos ficticios y los supuestos de las mediciones reales. Nunca inventes resultados de comandos o pruebas.
 
@@ -34,7 +34,7 @@ Guarda aquí el material de trabajo del instructor. Si la grabación utiliza un 
 
 - `presentacion.html` es la presentación autocontenida para grabar sin conexión.
 - `guion.md` reúne la narración, las indicaciones de grabación, los tiempos estimados y las respuestas que solo necesita el instructor.
-- `publicacion.md` contiene el texto para copiar en Udemy, los capítulos y la lista de recursos que se adjuntan a la clase. Adapta la descripción al estudiante y conserva el alcance del temario.
+- En `publicacion.md`, redacta la descripción para Udemy con la voz del curso. Explica al estudiante qué podrá hacer y para qué le servirá, dentro del alcance del objetivo. Añade los capítulos y la lista de recursos que se adjuntan a la clase.
 - `miniatura.png` es la composición de portada en formato 16:9 de al menos 1280 × 720.
 - En `produccion/` conserva las fuentes editables, los recursos exclusivos de la demostración, los comandos de reproducción, la procedencia de los recursos visuales y las referencias técnicas con fecha y alcance.
 
@@ -52,7 +52,7 @@ Habilita flechas y gestos táctiles, sin botones ni instrucciones de navegación
 
 ## Verificar y entregar
 
-Comprueba que los títulos coincidan con el temario y que la lectura, el guion y la publicación cubran el aprendizaje descrito. Verifica que `alumno/` contenga solo lo que se va a compartir en Udemy y que sus instrucciones y enlaces funcionen sin acceso a `maestro/` ni al repositorio.
+Comprueba que los títulos coincidan con el temario, que la descripción de Udemy refleje el objetivo y que la clase permita al estudiante realizar la acción prevista y comprobar su resultado. Verifica que `alumno/` contenga solo lo que se va a compartir en Udemy y que sus instrucciones y enlaces funcionen sin acceso a `maestro/` ni al repositorio.
 
 Desde la raíz, asigna a `ruta` la carpeta de la clase que contiene ambas carpetas. Guarda las capturas y las dependencias de revisión fuera del repositorio.
 

@@ -4,25 +4,25 @@
 
 1. **Bienvenida a DevOps desde la práctica**
 
-   La bienvenida presenta al instructor y el papel de Daniela en el curso. Explica qué conocimientos se dan por adquiridos, cómo aprovechar los laboratorios según la experiencia previa y qué habilidades se evalúan en el proyecto integrador.
+   Comparar los conocimientos previos con los requisitos del curso y decidir cómo aprovechar los laboratorios para preparar el proyecto integrador sobre los servicios que usa Daniela.
 
 ## 1. Fundamentos de DevOps y entrega de software
 
 1. **¿Cuándo termina una entrega de software?**
 
-   La clase distingue el éxito de un despliegue del resultado que obtiene Daniela. El foco está en cómo desarrollo y operaciones acuerdan qué significa que el servicio funcione y qué evidencia permite comprobarlo.
+   Definir qué evidencia necesitan desarrollo y operaciones para distinguir un despliegue exitoso de una entrega que permite a Daniela completar su tarea.
 
 2. **Tu primera operación con una API HTTP**
 
-   La clase aborda cómo iniciar una API local, crear un recurso y consultarlo por su identificador para comprobar que el servicio conserva los datos enviados.
+   Iniciar una API HTTP local, crear un recurso y consultarlo por su identificador para verificar que los datos recuperados coinciden con los enviados.
 
 3. **Del commit a la versión que usa Daniela**
 
-   La trazabilidad de un cambio abarca el commit en Git, la revisión del código, el artefacto construido y el despliegue. La versión que atendió una solicitud permite determinar qué cambio llegó a Daniela.
+   Identificar el commit que originó la versión que atendió una solicitud de Daniela, vinculando el cambio revisado en Git con el artefacto construido y su despliegue.
 
 4. **Velocidad y estabilidad en las cinco métricas DORA**
 
-   El historial de entregas permite calcular la frecuencia de despliegue, el tiempo que tarda un cambio en llegar a producción y el tiempo de recuperación tras un despliegue fallido. También permite distinguir qué proporción de los despliegues provoca fallas y qué proporción corresponde a correcciones imprevistas.
+   Calcular con el historial de entregas e incidentes la frecuencia de despliegue, el tiempo de entrega, el tiempo de recuperación tras un despliegue fallido y las tasas de fallas y de retrabajo.
 
 **Laboratorio.** Reconstruir una entrega y localizar dónde se acumulan las demoras a partir del historial de cambios, despliegues e incidentes.
 
@@ -30,19 +30,19 @@
 
 1. **Cuando un servicio no arranca en Linux**
 
-   El diagnóstico comienza por localizar el proceso y revisar su configuración, permisos y registros. El orden en que aparecen los errores ayuda a distinguir la causa inicial de sus consecuencias.
+   Identificar la causa inicial de una falla de arranque en Linux a partir del estado del proceso, su configuración, los permisos y la secuencia de errores en los registros.
 
 2. **El recorrido de una solicitud HTTP**
 
-   El recorrido desde la resolución del nombre hasta la respuesta de la aplicación permite localizar una interrupción. La clase aborda qué evidencia aportan las pruebas de DNS, conectividad, TLS y HTTP en cada tramo.
+   Localizar el punto en que se interrumpe una solicitud a partir de los resultados de las pruebas de DNS, conectividad, TLS y HTTP.
 
 3. **¿Cuándo es seguro reintentar una operación?**
 
-   Una operación puede completarse aunque se pierda la respuesta. La clase examina cuándo consultar su estado y qué garantías de idempotencia permiten repetir la solicitud sin duplicar su efecto.
+   Decidir si conviene consultar el estado de una operación o reintentarla tras perder la respuesta, según las garantías de idempotencia que evitan duplicar su efecto.
 
 4. **Comprobaciones de salud con Bash**
 
-   La práctica consiste en escribir un script de Bash que compruebe el estado HTTP y el contenido de la respuesta. El código de salida comunica el resultado a otras herramientas.
+   Escribir un script de Bash que valide tanto el estado HTTP como el contenido de la respuesta y comunique el resultado mediante un código de salida.
 
 **Laboratorio.** Aislar una falla de acceso y dejar una comprobación automática que confirme la recuperación del servicio.
 
@@ -50,15 +50,15 @@
 
 1. **Una imagen de Docker que otro equipo pueda ejecutar**
 
-   La construcción reproducible de una imagen parte de las dependencias de la aplicación. La ejecución en un entorno limpio y con un usuario sin privilegios permite comprobar si la imagen contiene lo necesario.
+   Construir una imagen de Docker reproducible y comprobar que incluye las dependencias necesarias para ejecutar la aplicación en un entorno limpio con un usuario sin privilegios.
 
 2. **Lo que sobrevive al reemplazar un contenedor**
 
-   Una API y PostgreSQL conectados en una red privada con Docker Compose sirven para estudiar el ciclo de vida de los datos. El reemplazo de los contenedores permite distinguir qué persiste en el volumen.
+   Conectar una API y PostgreSQL en una red privada con Docker Compose y comprobar qué datos persisten en el volumen al reemplazar los contenedores.
 
 3. **Una nueva versión con datos de la anterior**
 
-   Mantener la configuración y los secretos fuera de la imagen permite reutilizarla entre entornos. Tras migrar el esquema, la aplicación debe seguir interpretando correctamente los registros anteriores.
+   Desplegar una nueva versión con la configuración y los secretos fuera de la imagen y verificar que interpreta correctamente los registros anteriores tras migrar el esquema.
 
 **Laboratorio.** Reproducir un entorno y verificar que una actualización conserva los datos y su significado.
 
@@ -66,15 +66,15 @@
 
 1. **Cambios pequeños que se pueden revisar**
 
-   La clase aborda cómo dividir una modificación en partes que un colega pueda revisar por separado, decidir en qué orden integrarlas y proteger la rama principal para exigir la revisión.
+   Dividir un cambio en partes que puedan revisarse por separado, definir su orden de integración y proteger la rama principal para exigir la revisión.
 
 2. **Cómo bloquear una versión con fallas en GitHub Actions**
 
-   El flujo de GitHub Actions reproduce las dependencias del servicio y ejecuta pruebas unitarias y de integración. La práctica comprueba que una regresión detiene la publicación de la imagen.
+   Configurar un flujo de GitHub Actions que reproduzca las dependencias del servicio y bloquee la publicación de la imagen si las pruebas unitarias o de integración detectan una regresión.
 
 3. **La misma imagen en pruebas y en producción**
 
-   Una etiqueta puede apuntar a contenidos distintos a lo largo del tiempo. El identificador de contenido de la imagen, o digest, permite verificar que la versión desplegada coincide con la que superó las pruebas.
+   Verificar mediante el identificador de contenido (*digest*) que la imagen desplegada en producción coincide con la que superó las pruebas, aunque se haya reutilizado la etiqueta.
 
 **Laboratorio.** Demostrar que una regresión detiene la publicación y rastrear la imagen aprobada hasta el cambio que la originó.
 
@@ -82,15 +82,15 @@
 
 1. **Las dependencias que llegan a producción**
 
-   Un inventario de componentes de software (SBOM) identifica las dependencias de una imagen. La clase cubre cómo elaborar el inventario y priorizar cada hallazgo según la versión incluida, su uso y su impacto en el servicio.
+   Generar un inventario de componentes de software (SBOM) de una imagen y priorizar los hallazgos según la versión de cada dependencia, su uso y su impacto en el servicio.
 
 2. **Firmar imágenes con una identidad temporal**
 
-   La práctica abarca la configuración de permisos del flujo de integración, la obtención de una identidad temporal mediante OpenID Connect (OIDC) y la firma de la imagen. El equipo conserva la evidencia de cómo se construyó.
+   Configurar los permisos del flujo de integración para firmar una imagen con una identidad temporal obtenida mediante OpenID Connect (OIDC) y conservar la evidencia de su construcción.
 
 3. **¿Basta una firma válida para desplegar?**
 
-   La evaluación de una imagen frente a una política de confianza abarca la identidad del firmante, el repositorio de origen y el proceso de construcción. El objetivo es justificar si la evidencia disponible permite autorizar el despliegue.
+   Evaluar si la identidad del firmante, el repositorio de origen y el proceso de construcción cumplen la política de confianza exigida para desplegar una imagen.
 
 **Laboratorio.** Evaluar la procedencia de un artefacto y justificar su aceptación o rechazo antes del despliegue.
 
@@ -98,15 +98,15 @@
 
 1. **Un servicio con varias réplicas en Kubernetes**
 
-   En un clúster local creado con kind, la clase explora cómo un Deployment mantiene las réplicas de una aplicación y cómo un Service les dirige tráfico. El análisis incluye dónde se guarda el estado que debe sobrevivir al reemplazo de una réplica.
+   Verificar en un clúster local con `kind` cómo un `Deployment` repone réplicas y un `Service` distribuye el tráfico, e identificar qué estado debe sobrevivir al reemplazo.
 
 2. **Cuándo enviar tráfico y cuándo reiniciar**
 
-   Las sondas de inicio, disponibilidad y actividad de Kubernetes intervienen en decisiones diferentes. La clase compara las condiciones que dejan a una réplica fuera del tráfico con las que provocan el reinicio de un contenedor.
+   Predecir cuándo Kubernetes retirará una réplica del tráfico o reiniciará un contenedor según la configuración y los resultados de las sondas de inicio, disponibilidad y actividad.
 
 3. **CPU, memoria y reinicios bajo carga**
 
-   La relación entre el consumo de recursos, las solicitudes y los límites de CPU y memoria ayuda a explicar el comportamiento de una aplicación bajo carga. Los eventos del clúster y el estado de los contenedores aportan evidencia para investigar demoras y reinicios.
+   Diagnosticar demoras y reinicios bajo carga con los eventos del clúster y el estado de los contenedores, contrastando el consumo de CPU y memoria con las solicitudes y los límites configurados.
 
 **Laboratorio.** Evaluar la disponibilidad del servicio y la persistencia de sus datos durante un despliegue bajo carga.
 
@@ -114,15 +114,15 @@
 
 1. **De los requisitos a la infraestructura con OpenTofu**
 
-   Las necesidades del servicio se traducen en recursos, dependencias y permisos declarados en código. El diseño delimita qué administra OpenTofu y qué recursos deben permanecer aislados entre entornos.
+   Definir en OpenTofu los recursos, dependencias y permisos que requiere un servicio y delimitar qué recursos administra la herramienta y cuáles deben aislarse entre entornos.
 
 2. **Qué protege el bloqueo de estado en OpenTofu**
 
-   Una ejecución puede dejar desactualizado el plan de otra. La clase aborda la lectura de planes, la protección del estado compartido y las condiciones en que hace falta volver a calcular los cambios.
+   Determinar si otra ejecución de OpenTofu dejó un plan desactualizado y explicar qué escrituras simultáneas evita el bloqueo del estado compartido.
 
 3. **Un módulo para distintos entornos**
 
-   La configuración común de varios entornos se concentra en un módulo reutilizable. La comparación de planes al variar los espacios de nombres y las cuotas permite detectar cambios fuera del entorno previsto.
+   Crear un módulo reutilizable de OpenTofu y comparar planes para detectar si un cambio de cuotas o espacios de nombres afecta a otros entornos.
 
 **Laboratorio.** Aprovisionar entornos aislados y reconciliar las diferencias entre los recursos declarados y los que existen.
 
@@ -130,15 +130,15 @@
 
 1. **De una solicitud a una traza con OpenTelemetry**
 
-   La instrumentación de un servicio con OpenTelemetry permite seguir una solicitud a través de sus componentes. El identificador de traza conecta los registros relacionados y ayuda a localizar dónde se consumió el tiempo.
+   Instrumentar un servicio con OpenTelemetry y usar el identificador de traza para relacionar los registros de una solicitud y localizar en qué componente se acumuló la demora.
 
 2. **Lo que la latencia no te cuenta**
 
-   Una respuesta rápida puede contener datos que ya perdieron su utilidad. El análisis con Prometheus relaciona el tráfico, los errores y la latencia con la antigüedad de la información que recibe Daniela.
+   Detectar en Prometheus cuándo Daniela recibe datos desactualizados pese a una respuesta rápida, contrastando la antigüedad de los datos con la latencia, el tráfico y los errores.
 
 3. **Del objetivo de servicio al presupuesto de error**
 
-   El equipo define qué cuenta como una operación satisfactoria para quien usa el servicio. Con ese criterio elige un indicador, una ventana de medición y un objetivo de nivel de servicio (SLO), calcula el presupuesto de error y decide cuándo alertar.
+   Definir un objetivo de nivel de servicio (SLO) con un indicador de éxito para el usuario y una ventana de medición, calcular el presupuesto de error y decidir cuándo alertar.
 
 **Laboratorio.** Detectar una degradación que afecta al usuario y comprobar que la alerta refleja el impacto observado.
 
@@ -146,15 +146,15 @@
 
 1. **Lo que declara Git y lo que ejecuta el clúster**
 
-   La reconciliación con Argo CD acerca el estado del clúster a la versión declarada en Git. El análisis de un despliegue con GitOps distingue la sincronización de los recursos de la disponibilidad del servicio para atender solicitudes.
+   Comprobar si Argo CD sincronizó el clúster con la versión declarada en Git y verificar por separado si el servicio ya puede atender solicitudes.
 
 2. **¿Cuánto tráfico recibe la versión canaria?**
 
-   Un despliegue canario dirige parte del tráfico a la versión candidata. La comparación entre el reparto configurado y las solicitudes que recibió cada versión establece la base para interpretar los resultados.
+   Medir qué proporción de las solicitudes recibió cada versión durante un despliegue canario y compararla con el reparto de tráfico configurado.
 
 3. **Ampliar, pausar o revertir un despliegue**
 
-   Los objetivos de servicio orientan los límites de aceptación de una versión. La decisión de ampliar el tráfico, pausar o revertir el despliegue depende de los resultados observados y del tamaño de cada muestra.
+   Justificar si conviene ampliar el tráfico, pausar o revertir un despliegue según los objetivos de servicio, los resultados de cada versión y el tamaño de las muestras.
 
 **Laboratorio.** Tomar una decisión sobre la versión candidata, registrarla en Git y comprobar su efecto en el servicio.
 
@@ -162,15 +162,15 @@
 
 1. **El incidente sigue cuando termina tu guardia**
 
-   Una cronología distingue los hechos confirmados de las hipótesis durante un incidente. El relevo comunica el impacto conocido y deja al siguiente equipo en condiciones de continuar la investigación.
+   Preparar un relevo de guardia con la cronología del incidente, el impacto conocido y las verificaciones pendientes, distinguiendo los hechos confirmados de las hipótesis.
 
 2. **RTO y RPO para planificar la recuperación**
 
-   El objetivo de tiempo de recuperación (RTO) expresa cuánto puede durar una interrupción. El objetivo de punto de recuperación (RPO) delimita la pérdida tolerable de datos recientes. Ambos sirven para evaluar los respaldos y el proceso de recuperación.
+   Evaluar si la estrategia de respaldo y restauración permite cumplir tanto el tiempo máximo de interrupción (RTO) como el límite de pérdida de datos expresado en tiempo (RPO).
 
 3. **Después de restaurar PostgreSQL**
 
-   La restauración de una base de datos en un entorno aislado incluye la verificación de la integridad de los registros y del acceso desde la aplicación. La revisión del incidente se concreta en una mejora cuya eficacia se puede comprobar.
+   Restaurar PostgreSQL en un entorno aislado y comprobar la integridad de los registros y el acceso desde la aplicación para proponer una mejora verificable tras el incidente.
 
 **Laboratorio.** Medir la recuperación del servicio y de los datos frente a los objetivos acordados y comunicar qué sigue pendiente.
 
@@ -178,15 +178,15 @@
 
 1. **El primer despliegue de un equipo nuevo**
 
-   Medir por separado el trabajo activo y las esperas durante el primer despliegue revela qué pasos requieren ayuda de otros equipos y dónde conviene mejorar la plataforma.
+   Medir por separado el trabajo activo y las esperas del primer despliegue de un equipo para identificar dónde necesita ayuda y qué parte de la plataforma conviene mejorar.
 
 2. **Una plataforma que los equipos puedan usar por su cuenta**
 
-   Una plantilla de autoservicio integra pruebas, despliegue y telemetría. Su utilidad se evalúa por la capacidad de otro equipo para usarla con la documentación disponible e identificar quién responde por el servicio.
+   Crear una plantilla de autoservicio con pruebas, despliegue y telemetría y comprobar si su documentación permite a otro equipo usarla e identificar al responsable del servicio.
 
 3. **Revisar un cambio propuesto por IA**
 
-   El análisis de una modificación de la plataforma considera el comportamiento esperado, los permisos solicitados y los controles que conserva. Los resultados de las pruebas sustentan la decisión de aceptar, corregir o descartar cada parte de la propuesta.
+   Decidir qué partes de un cambio propuesto por IA aceptar, corregir o descartar según los resultados de las pruebas, los permisos solicitados y los controles que se mantienen.
 
 **Laboratorio.** Incorporar un servicio a la plataforma y medir si una mejora reduce la dependencia de otros equipos.
 
@@ -194,18 +194,18 @@
 
 1. **De dónde viene la factura de infraestructura**
 
-   El desglose de los cargos de cómputo, almacenamiento y transferencia relaciona cada concepto con el uso de los recursos. El análisis distingue los costos que varían con la demanda de los que permanecen fijos en el período estudiado.
+   Relacionar los cargos de cómputo, almacenamiento y transferencia con el consumo de recursos y distinguir los costos fijos de los que varían con la demanda durante el período analizado.
 
 2. **El costo de una operación completada**
 
-   La elección de la unidad de servicio depende de lo que efectivamente recibió el usuario. El cálculo del costo unitario relaciona gasto y uso efectivo durante el mismo período e incluye la conversión del resultado a moneda local.
+   Calcular el costo unitario en moneda local a partir del gasto de un período y la cantidad de operaciones que dieron al usuario el resultado esperado en ese lapso.
 
 3. **¿Cuánta capacidad contratar para el próximo pico de demanda?**
 
-   La comparación de configuraciones bajo la misma carga integra rendimiento, calidad del servicio y costo por unidad. Los resultados sustentan la elección de capacidad y las condiciones que justificarían revisarla.
+   Justificar cuánta capacidad contratar y cuándo revisar la decisión a partir del rendimiento, la calidad del servicio y el costo unitario de distintas configuraciones bajo la misma carga.
 
 **Laboratorio.** Seleccionar una configuración que permita cumplir los objetivos de servicio dentro del presupuesto disponible.
 
 ## Proyecto integrador · Dos servicios, dos formas de medir el éxito
 
-El proyecto reúne la entrega y operación de dos servicios con necesidades diferentes. La evaluación abarca las decisiones de despliegue, el diagnóstico de fallas, la recuperación del servicio y la justificación de los costos. La evidencia de éxito depende de la operación que Daniela necesita completar en cada sistema.
+Justificar las decisiones de despliegue y costo de dos servicios con requisitos distintos, diagnosticar fallas y demostrar la recuperación de cada servicio según la operación que Daniela necesita completar.
