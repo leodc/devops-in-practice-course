@@ -1,211 +1,180 @@
-# Temario de DevOps desde la práctica
+# Temario de DevOps
 
-## Presentación del curso
+## 0. Bienvenida
 
-1. **Bienvenida a DevOps desde la práctica**
-
-   Comparar los conocimientos previos con los requisitos del curso y decidir cómo aprovechar los laboratorios para preparar el proyecto integrador sobre los servicios que usa Daniela.
+**0.1 DevOps desde la práctica**
+Presentación del curso y del maestro, que veremos, como trabajaremos.
 
 ## 1. Fundamentos de DevOps y entrega de software
 
-1. **¿Cuándo termina una entrega de software?**
+**1.1 Cultura DevOps y responsabilidad compartida**
+Definir qué evidencias necesitan desarrollo y operaciones para distinguir el despliegue de un cambio, la activación de una función y el resultado para el usuario.
 
-   Definir qué evidencia necesitan desarrollo y operaciones para distinguir un despliegue exitoso de una entrega que permite a Daniela completar su tarea.
+**1.2 Verificación funcional de una API HTTP**
+Crear un recurso, recuperarlo por su identificador y contrastar los códigos de estado HTTP y los datos devueltos con el resultado esperado.
 
-2. **Tu primera operación con una API HTTP**
+**1.3 Trazabilidad de versiones desde Git hasta producción**
+Identificar las versiones que intervinieron en una operación y rastrear cada una hasta su despliegue, artefacto y commit de origen.
 
-   Iniciar una API HTTP local, crear un recurso y consultarlo por su identificador para verificar que los datos recuperados coinciden con los enviados.
+**1.4 Métricas DORA de entrega de software**
+Calcular por servicio la frecuencia de despliegue, el tiempo del commit a producción, el tiempo de recuperación tras un despliegue fallido y las tasas de fallas y de retrabajo.
 
-3. **Del commit a la versión que usa Daniela**
+**1.5 Flujo de valor y mejora continua**
+Localizar cuellos de botella al separar trabajo, espera y retrabajo. Usar la retroalimentación del equipo y los datos de entrega para evaluar una mejora.
 
-   Identificar el commit que originó la versión que atendió una solicitud de Daniela, vinculando el cambio revisado en Git con el artefacto construido y su despliegue.
+## 2. Diagnóstico de fallas en Linux, redes y HTTP
 
-4. **Velocidad y estabilidad en las cinco métricas DORA**
+**2.1 Reproducción de fallas y diagnóstico por hipótesis**
+Reducir una falla a un caso reproducible, aislar una variable y contrastar explicaciones alternativas con una prueba controlada.
 
-   Calcular con el historial de entregas e incidentes la frecuencia de despliegue, el tiempo de entrega, el tiempo de recuperación tras un despliegue fallido y las tasas de fallas y de retrabajo.
+**2.2 Procesos, permisos y registros en Linux**
+Diagnosticar una falla de arranque o una terminación inesperada a partir de la configuración, los permisos, el código de salida y los registros del proceso.
 
-**Laboratorio.** Reconstruir una entrega y localizar dónde se acumulan las demoras a partir del historial de cambios, despliegues e incidentes.
+**2.3 Diagnóstico de conectividad con DNS, TCP y TLS**
+Distinguir fallas de resolución de nombres, conexión al puerto y negociación TLS de una respuesta de error de la aplicación.
 
-## 2. Diagnóstico con Linux, redes y HTTP
+**2.4 Tiempos de espera, idempotencia y reintentos HTTP**
+Decidir si una operación con resultado incierto puede repetirse sin duplicar efectos y limitar los reintentos para evitar sobrecarga.
 
-1. **Cuando un servicio no arranca en Linux**
+**2.5 Automatización de comprobaciones con Bash**
+Convertir una prueba manual en un script que valide estado, contenido y tiempo de respuesta y comunique el resultado por su código de salida.
 
-   Identificar la causa inicial de una falla de arranque en Linux a partir del estado del proceso, su configuración, los permisos y la secuencia de errores en los registros.
+## 3. Contenedores, configuración y persistencia
 
-2. **El recorrido de una solicitud HTTP**
+**3.1 Construcción reproducible de imágenes de contenedor**
+Fijar la imagen base y las dependencias, comparar las huellas de dos construcciones independientes con las mismas entradas e investigar las diferencias.
 
-   Localizar el punto en que se interrumpe una solicitud a partir de los resultados de las pruebas de DNS, conectividad, TLS y HTTP.
+**3.2 Configuración, secretos y privilegios en contenedores**
+Ejecutar una imagen sin privilegios innecesarios en distintos entornos, sin incorporar secretos a sus capas ni exponerlos en los registros.
 
-3. **¿Cuándo es seguro reintentar una operación?**
+**3.3 Redes, volúmenes y ciclo de vida de los contenedores**
+Conectar servicios por nombre y verificar qué datos persisten al reemplazar un contenedor según el almacenamiento utilizado.
 
-   Decidir si conviene consultar el estado de una operación o reintentarla tras perder la respuesta, según las garantías de idempotencia que evitan duplicar su efecto.
+**3.4 Migraciones de bases de datos y compatibilidad de esquemas**
+Ordenar los cambios de esquema y aplicación para que versiones consecutivas puedan leer y escribir datos durante una actualización.
 
-4. **Comprobaciones de salud con Bash**
+## 4. Integración y entrega continuas
 
-   Escribir un script de Bash que valide tanto el estado HTTP como el contenido de la respuesta y comunique el resultado mediante un código de salida.
+**4.1 Integración y revisión de cambios en Git**
+Dividir cambios en incrementos revisables, proteger la rama principal y evaluar con pruebas las propuestas de código, incluidas las generadas por IA.
 
-**Laboratorio.** Aislar una falla de acceso y dejar una comprobación automática que confirme la recuperación del servicio.
+**4.2 Integración continua (CI) y pruebas automatizadas**
+Configurar una secuencia de construcción y pruebas unitarias, de integración y de regresión que detecte cambios defectuosos antes de publicar una versión.
 
-## 3. Contenedores y entornos reproducibles
+**4.3 Registro y promoción de artefactos inmutables**
+Verificar mediante la huella de contenido (*digest*) que el artefacto promovido a producción coincide con el que superó las pruebas.
 
-1. **Una imagen de Docker que otro equipo pueda ejecutar**
+**4.4 Entrega continua (CD) y despliegue continuo**
+Distinguir la capacidad de desplegar bajo demanda del despliegue automático de cada cambio aprobado y justificar cuándo conviene cada estrategia.
 
-   Construir una imagen de Docker reproducible y comprobar que incluye las dependencias necesarias para ejecutar la aplicación en un entorno limpio con un usuario sin privilegios.
-
-2. **Lo que sobrevive al reemplazar un contenedor**
-
-   Conectar una API y PostgreSQL en una red privada con Docker Compose y comprobar qué datos persisten en el volumen al reemplazar los contenedores.
-
-3. **Una nueva versión con datos de la anterior**
-
-   Desplegar una nueva versión con la configuración y los secretos fuera de la imagen y verificar que interpreta correctamente los registros anteriores tras migrar el esquema.
-
-**Laboratorio.** Reproducir un entorno y verificar que una actualización conserva los datos y su significado.
-
-## 4. Integración continua y publicación de versiones
-
-1. **Cambios pequeños que se pueden revisar**
-
-   Dividir un cambio en partes que puedan revisarse por separado, definir su orden de integración y proteger la rama principal para exigir la revisión.
-
-2. **Cómo bloquear una versión con fallas en GitHub Actions**
-
-   Configurar un flujo de GitHub Actions que reproduzca las dependencias del servicio y bloquee la publicación de la imagen si las pruebas unitarias o de integración detectan una regresión.
-
-3. **La misma imagen en pruebas y en producción**
-
-   Verificar mediante el identificador de contenido (*digest*) que la imagen desplegada en producción coincide con la que superó las pruebas, aunque se haya reutilizado la etiqueta.
-
-**Laboratorio.** Demostrar que una regresión detiene la publicación y rastrear la imagen aprobada hasta el cambio que la originó.
+**4.5 Automatización del despliegue y pruebas de humo**
+Automatizar la instalación de una versión y comprobar, antes de darla por operativa, que responde y completa una operación crítica.
 
 ## 5. Seguridad de la cadena de suministro de software
 
-1. **Las dependencias que llegan a producción**
+**5.1 Dependencias, inventario de componentes (SBOM) y vulnerabilidades**
+Generar un inventario de dependencias directas y transitivas del artefacto y priorizar correcciones según la exposición y el impacto de cada vulnerabilidad.
 
-   Generar un inventario de componentes de software (SBOM) de una imagen y priorizar los hallazgos según la versión de cada dependencia, su uso y su impacto en el servicio.
+**5.2 Identidad y privilegios mínimos en CI/CD**
+Restringir los permisos de cada etapa y sustituir credenciales persistentes por acceso temporal mediante federación de identidad con OpenID Connect (OIDC).
 
-2. **Firmar imágenes con una identidad temporal**
+**5.3 Firma y procedencia de artefactos**
+Firmar un artefacto y comprobar si su huella, el firmante, el origen del código y el proceso de construcción cumplen la política de publicación.
 
-   Configurar los permisos del flujo de integración para firmar una imagen con una identidad temporal obtenida mediante OpenID Connect (OIDC) y conservar la evidencia de su construcción.
+## 6. Infraestructura como código
 
-3. **¿Basta una firma válida para desplegar?**
+**6.1 Recursos y planes de infraestructura como código (IaC)**
+Declarar recursos y dependencias e identificar en un plan qué se creará, modificará, reemplazará o destruirá.
 
-   Evaluar si la identidad del firmante, el repositorio de origen y el proceso de construcción cumplen la política de confianza exigida para desplegar una imagen.
+**6.2 Estado remoto, bloqueo y detección de desvíos (drift)**
+Contrastar configuración, estado registrado y recursos reales. Usar el bloqueo para evitar escrituras simultáneas y determinar cuándo recalcular un plan.
 
-**Laboratorio.** Evaluar la procedencia de un artefacto y justificar su aceptación o rechazo antes del despliegue.
+**6.3 Módulos reutilizables y aislamiento de entornos**
+Parametrizar recursos comunes, aprovisionar entornos aislados y comprobar que un cambio afecta solo al entorno previsto.
 
-## 6. Operación de servicios en Kubernetes
+## 7. Orquestación de contenedores con Kubernetes
 
-1. **Un servicio con varias réplicas en Kubernetes**
+**7.1 Pods, réplicas, Deployments y Services**
+Rastrear cómo llega el tráfico a las réplicas de una aplicación y comprobar qué ocurre al reemplazar un Pod.
 
-   Verificar en un clúster local con `kind` cómo un `Deployment` repone réplicas y un `Service` distribuye el tráfico, e identificar qué estado debe sobrevivir al reemplazo.
+**7.2 Sondas de Kubernetes (startup, readiness y liveness)**
+Configurar las sondas de inicio, disponibilidad y actividad según cuándo conviene esperar, retirar tráfico o reiniciar un contenedor.
 
-2. **Cuándo enviar tráfico y cuándo reiniciar**
+**7.3 Solicitudes y límites de CPU y memoria**
+Distinguir mediante eventos y métricas un Pod sin nodo disponible, un contenedor con CPU restringida y uno terminado por falta de memoria.
 
-   Predecir cuándo Kubernetes retirará una réplica del tráfico o reiniciará un contenedor según la configuración y los resultados de las sondas de inicio, disponibilidad y actividad.
+**7.4 Actualizaciones graduales y disponibilidad de réplicas**
+Ajustar el ritmo de sustitución de réplicas y verificar cuántas pueden atender tráfico durante una actualización.
 
-3. **CPU, memoria y reinicios bajo carga**
+## 8. Observabilidad y confiabilidad del servicio
 
-   Diagnosticar demoras y reinicios bajo carga con los eventos del clúster y el estado de los contenedores, contrastando el consumo de CPU y memoria con las solicitudes y los límites configurados.
+**8.1 Métricas de tráfico, errores, latencia y saturación**
+Interpretar tasas y percentiles en ventanas comparables para distinguir un aumento de demanda de una degradación del servicio.
 
-**Laboratorio.** Evaluar la disponibilidad del servicio y la persistencia de sus datos durante un despliegue bajo carga.
+**8.2 Instrumentación, registros y trazas distribuidas**
+Propagar el contexto de una solicitud y correlacionar sus trazas, registros y métricas para localizar una demora o una falla.
 
-## 7. Infraestructura como código con OpenTofu
+**8.3 Indicadores de nivel de servicio (SLI)**
+Calcular qué proporción de operaciones válidas cumple el criterio de éxito para el usuario según disponibilidad, latencia, exactitud o vigencia de los datos.
 
-1. **De los requisitos a la infraestructura con OpenTofu**
+**8.4 Objetivos de nivel de servicio (SLO) y presupuesto de error**
+Establecer una meta y una ventana de medición, calcular el presupuesto restante y justificar el riesgo de introducir cambios.
 
-   Definir en OpenTofu los recursos, dependencias y permisos que requiere un servicio y delimitar qué recursos administra la herramienta y cuáles deben aislarse entre entornos.
+**8.5 Alertas de SLO por consumo del presupuesto de error**
+Comparar la tasa de consumo en ventanas cortas y largas para distinguir una urgencia operativa de una tendencia que requiere seguimiento.
 
-2. **Qué protege el bloqueo de estado en OpenTofu**
+## 9. GitOps y despliegues progresivos
 
-   Determinar si otra ejecución de OpenTofu dejó un plan desactualizado y explicar qué escrituras simultáneas evita el bloqueo del estado compartido.
+**9.1 GitOps y reconciliación del estado deseado**
+Comprobar cómo un agente obtiene de Git el estado deseado y corrige desvíos de forma continua. Verificar por separado la sincronización y la salud del servicio.
 
-3. **Un módulo para distintos entornos**
+**9.2 Activación selectiva de funciones (feature flags)**
+Elegir entre habilitar una función para un grupo de usuarios y dirigir tráfico a otra versión según el alcance y la reversibilidad del cambio.
 
-   Crear un módulo reutilizable de OpenTofu y comparar planes para detectar si un cambio de cuotas o espacios de nombres afecta a otros entornos.
+**9.3 Despliegues canarios y comparación de versiones**
+Comparar la versión candidata con la de control usando tráfico observado, muestras suficientes e indicadores de servicio equivalentes.
 
-**Laboratorio.** Aprovisionar entornos aislados y reconciliar las diferencias entre los recursos declarados y los que existen.
-
-## 8. Observabilidad y calidad del servicio
-
-1. **De una solicitud a una traza con OpenTelemetry**
-
-   Instrumentar un servicio con OpenTelemetry y usar el identificador de traza para relacionar los registros de una solicitud y localizar en qué componente se acumuló la demora.
-
-2. **Lo que la latencia no te cuenta**
-
-   Detectar en Prometheus cuándo Daniela recibe datos desactualizados pese a una respuesta rápida, contrastando la antigüedad de los datos con la latencia, el tráfico y los errores.
-
-3. **Del objetivo de servicio al presupuesto de error**
-
-   Definir un objetivo de nivel de servicio (SLO) con un indicador de éxito para el usuario y una ventana de medición, calcular el presupuesto de error y decidir cuándo alertar.
-
-**Laboratorio.** Detectar una degradación que afecta al usuario y comprobar que la alerta refleja el impacto observado.
-
-## 9. GitOps y despliegues graduales
-
-1. **Lo que declara Git y lo que ejecuta el clúster**
-
-   Comprobar si Argo CD sincronizó el clúster con la versión declarada en Git y verificar por separado si el servicio ya puede atender solicitudes.
-
-2. **¿Cuánto tráfico recibe la versión canaria?**
-
-   Medir qué proporción de las solicitudes recibió cada versión durante un despliegue canario y compararla con el reparto de tráfico configurado.
-
-3. **Ampliar, pausar o revertir un despliegue**
-
-   Justificar si conviene ampliar el tráfico, pausar o revertir un despliegue según los objetivos de servicio, los resultados de cada versión y el tamaño de las muestras.
-
-**Laboratorio.** Tomar una decisión sobre la versión candidata, registrarla en Git y comprobar su efecto en el servicio.
+**9.4 Promoción, pausa y reversión de despliegues (rollback)**
+Justificar si conviene ampliar el despliegue, pausarlo, revertirlo o corregir la nueva versión según el impacto observado y la compatibilidad de los datos.
 
 ## 10. Respuesta a incidentes y recuperación de datos
 
-1. **El incidente sigue cuando termina tu guardia**
+**10.1 Severidad, coordinación y comunicación de incidentes**
+Clasificar la gravedad según el impacto, asignar responsabilidades y comunicar hechos, incertidumbres y acciones pendientes durante el relevo de guardia.
 
-   Preparar un relevo de guardia con la cronología del incidente, el impacto conocido y las verificaciones pendientes, distinguiendo los hechos confirmados de las hipótesis.
+**10.2 Mitigación y verificación de la recuperación**
+Justificar una intervención con datos de impacto y comprobar la recuperación mediante una prueba segura e indicadores comparables con los previos al incidente.
 
-2. **RTO y RPO para planificar la recuperación**
+**10.3 Objetivos de tiempo y punto de recuperación (RTO y RPO)**
+Traducir la interrupción y la pérdida de datos tolerables en requisitos de respaldo y recuperación.
 
-   Evaluar si la estrategia de respaldo y restauración permite cumplir tanto el tiempo máximo de interrupción (RTO) como el límite de pérdida de datos expresado en tiempo (RPO).
+**10.4 Copias de seguridad y restauración a un punto en el tiempo**
+Restaurar datos en un entorno aislado y verificar su integridad y el acceso desde la aplicación. Comparar el tiempo de recuperación y la pérdida de datos del ensayo con los objetivos RTO y RPO.
 
-3. **Después de restaurar PostgreSQL**
-
-   Restaurar PostgreSQL en un entorno aislado y comprobar la integridad de los registros y el acceso desde la aplicación para proponer una mejora verificable tras el incidente.
-
-**Laboratorio.** Medir la recuperación del servicio y de los datos frente a los objetivos acordados y comunicar qué sigue pendiente.
+**10.5 Análisis posterior al incidente (postmortem)**
+Reconstruir los hechos sin atribuir culpas, identificar los factores que contribuyeron al incidente y definir acciones preventivas con responsables y criterios de verificación.
 
 ## 11. Ingeniería de plataformas
 
-1. **El primer despliegue de un equipo nuevo**
+**11.1 Trabajo operativo repetitivo y experiencia de desarrollo**
+Medir tiempo de espera, intervención manual y frecuencia de tareas para decidir qué conviene eliminar, simplificar o automatizar.
 
-   Medir por separado el trabajo activo y las esperas del primer despliegue de un equipo para identificar dónde necesita ayuda y qué parte de la plataforma conviene mejorar.
+**11.2 Plataformas internas como producto y autoservicio**
+Diseñar una interfaz de autoservicio para una necesidad de los equipos, con valores predeterminados seguros, controles automáticos y gestión de excepciones.
 
-2. **Una plataforma que los equipos puedan usar por su cuenta**
-
-   Crear una plantilla de autoservicio con pruebas, despliegue y telemetría y comprobar si su documentación permite a otro equipo usarla e identificar al responsable del servicio.
-
-3. **Revisar un cambio propuesto por IA**
-
-   Decidir qué partes de un cambio propuesto por IA aceptar, corregir o descartar según los resultados de las pruebas, los permisos solicitados y los controles que se mantienen.
-
-**Laboratorio.** Incorporar un servicio a la plataforma y medir si una mejora reduce la dependencia de otros equipos.
+**11.3 Adopción y eficacia de una plataforma interna**
+Evaluar la autonomía de los equipos mediante el tiempo al primer despliegue, las solicitudes de ayuda y la tasa de fallas.
 
 ## 12. FinOps y planificación de capacidad
 
-1. **De dónde viene la factura de infraestructura**
+**12.1 Asignación de costos y costo por operación exitosa**
+Atribuir costos de cómputo, almacenamiento y transferencia a un servicio y dividirlos entre el número de operaciones exitosas del mismo período.
 
-   Relacionar los cargos de cómputo, almacenamiento y transferencia con el consumo de recursos y distinguir los costos fijos de los que varían con la demanda durante el período analizado.
+**12.2 Pruebas de carga y límites de capacidad**
+Determinar la demanda máxima que cumple los objetivos de servicio e identificar el recurso que se satura primero.
 
-2. **El costo de una operación completada**
+**12.3 Protección ante sobrecarga y degradación controlada**
+Evaluar cómo afectan los límites de concurrencia, las colas y el rechazo de solicitudes a las operaciones críticas bajo carga.
 
-   Calcular el costo unitario en moneda local a partir del gasto de un período y la cantidad de operaciones que dieron al usuario el resultado esperado en ese lapso.
-
-3. **¿Cuánta capacidad contratar para el próximo pico de demanda?**
-
-   Justificar cuánta capacidad contratar y cuándo revisar la decisión a partir del rendimiento, la calidad del servicio y el costo unitario de distintas configuraciones bajo la misma carga.
-
-**Laboratorio.** Seleccionar una configuración que permita cumplir los objetivos de servicio dentro del presupuesto disponible.
-
-## Proyecto integrador · Dos servicios, dos formas de medir el éxito
-
-Justificar las decisiones de despliegue y costo de dos servicios con requisitos distintos, diagnosticar fallas y demostrar la recuperación de cada servicio según la operación que Daniela necesita completar.
+**12.4 Previsión de demanda y dimensionamiento de recursos**
+Comparar escenarios de capacidad y justificar el margen de reserva o el escalado según la demanda prevista, el costo y los objetivos de servicio.
