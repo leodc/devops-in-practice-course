@@ -46,7 +46,9 @@ Representa la arquitectura y la comunicación entre servicios con efectos que ac
 
 Compón para video 16:9 a partir de la [paleta visual](README.md#paleta-visual). Puedes ampliar la paleta según el contexto. Interpreta el título en la portada y en la miniatura con una composición original que invite a reproducir la clase.
 
-Identifica cada escena con la clase CSS `.slide` y un `id` único. Abre con una portada que muestre el título oficial en un `h1` sin encabezado. En las escenas interiores, coloca en el `header` ese título a la izquierda y el nombre del curso a la derecha.
+Identifica cada escena con la clase CSS `.slide` y un `id` único. Abre con una portada sin `header` y reserva el `h1` para el título oficial. En las escenas interiores, coloca ese título a la izquierda del `header` y el nombre del curso a la derecha.
+
+En las clases y laboratorios de cada sección numerada, toma del [temario](TEMARIO.md) el nombre del módulo sin el número. Muéstralo con menor jerarquía encima del título, tanto en la portada como en el encabezado interior. Deja el pie libre para el contenido y omite el módulo en la miniatura. Puedes reutilizar la [cabecera compartida](scripts/identidad.cjs) y adaptar su [estilo](scripts/identidad.css) a la composición de la clase.
 
 Habilita flechas y gestos táctiles, sin botones ni instrucciones de navegación. Omite los números de clase y diapositiva y los rótulos como «Test case» o «Caso simulado» en los materiales para el público.
 

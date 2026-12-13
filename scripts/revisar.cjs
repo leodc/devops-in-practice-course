@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const { nombreModulo } = require('./identidad.cjs');
 
 const [lesson, output] = process.argv.slice(2);
 if (!lesson || !output || process.argv.length !== 4) {
@@ -14,7 +15,7 @@ const problems = new Set();
 
 // Se ejecuta en Chromium. Mide líneas de texto, no el tamaño de los fondos,
 // las sombras o los adornos que pueden prolongarse fuera del encuadre.
-function inspect(slide, { first, title }) {
+function inspect(slide, { first, title, moduleName }) {
   const issues = new Set();
   const visible = element => element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
   // El diseño puede repartir el título en varios renglones o cambiar la caja tipográfica.
@@ -32,6 +33,10 @@ function inspect(slide, { first, title }) {
     issues.add('Falta el encabezado');
   } else if (!normalize(header.innerText).includes(normalize(title))) {
     issues.add('El encabezado no contiene el título de leccion.md');
+  }
+  const context = first ? slide : header;
+  if (moduleName && context && !normalize(context.innerText).includes(normalize(moduleName))) {
+    issues.add('Falta el nombre del módulo de TEMARIO.md');
   }
 
   const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
@@ -67,7 +72,7 @@ function inspect(slide, { first, title }) {
   return [...issues];
 }
 
-async function review(browser, url, title, width, height) {
+async function review(browser, url, title, moduleName, width, height) {
   const page = await browser.newPage({
     viewport: { width, height }, offline: true, reducedMotion: 'reduce'
   });
@@ -105,7 +110,7 @@ async function review(browser, url, title, width, height) {
       if (index) await page.keyboard.press('ArrowRight');
       await expectSlide(id);
       const slide = page.locator('.slide').nth(index);
-      const issues = await slide.evaluate(inspect, { first: index === 0, title });
+      const issues = await slide.evaluate(inspect, { first: index === 0, title, moduleName });
       for (const issue of issues) report(id + ' · ' + issue);
       await page.screenshot({ path: path.join(directory, id + '.png'), animations: 'disabled' });
     }
@@ -124,11 +129,12 @@ async function main() {
   const entry = fs.readFileSync(path.join(lesson, 'alumno', 'leccion.md'), 'utf8');
   const title = entry.match(/^#[ \t]+(.+)$/m)?.[1].trim();
   if (!title) throw new Error('Falta el título principal en leccion.md');
+  const moduleName = nombreModulo(lesson);
   const { chromium } = require('playwright');
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
   try {
     for (const [width, height] of sizes) {
-      await review(browser, pathToFileURL(file).href, title, width, height);
+      await review(browser, pathToFileURL(file).href, title, moduleName, width, height);
     }
   } finally {
     await browser.close();
